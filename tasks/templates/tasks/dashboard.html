@@ -1,0 +1,84 @@
+{% extends 'tasks/main.html' %}
+{% block content %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+<main class="page" id="page">
+
+  <!-- ============ NEW RELEASES ============ -->
+  <section class="block" id="newReleases">
+    <header class="block-head">
+      <h2><span class="bar"></span>New Releases</h2>
+      <button class="add-btn" data-add="site" aria-label="Add new site" title="Add new site">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </header>
+    <div class="card-grid" id="newGrid"></div>
+  </section>
+
+  <!-- ============ TRENDING ============ -->
+  <section class="block" id="trending">
+    <header class="block-head">
+      <h2><span class="bar"></span>Trending</h2>
+    </header>
+    <div class="card-grid" id="trendGrid"></div>
+  </section>
+
+  <!-- ============ COMMENTS ============ -->
+  <section class="block" id="comments">
+    <header class="block-head">
+      <h2><span class="bar"></span>Comments</h2>
+      <label class="switch-wrap">
+        <span>Hide comments</span>
+        <button class="switch" id="hideComments" role="switch" aria-checked="false" aria-label="Hide comments"></button>
+      </label>
+    </header>
+    <div class="comment-grid" id="commentGrid"></div>
+    <p class="hidden-note" id="commentNote" hidden>Comments are hidden.</p>
+  </section>
+
+  <!-- ============ TOP 10  +  TOP CATEGORIES ============ -->
+  <div class="split">
+
+    <section class="panel" id="top10">
+      <header class="block-head">
+        <h2><span class="bar"></span>Top 10</h2>
+        <div class="tabs" id="topTabs" role="tablist">
+          <button class="tab active" data-range="today" role="tab" aria-selected="true">Today</button>
+          <button class="tab" data-range="week" role="tab" aria-selected="false">Week</button>
+          <button class="tab" data-range="month" role="tab" aria-selected="false">Month</button>
+        </div>
+      </header>
+      <ol class="rank-list" id="rankList"></ol>
+    </section>
+
+    <section class="panel" id="categories">
+      <header class="block-head">
+        <h2><span class="bar"></span>Top Categories</h2>
+        <button class="add-btn" data-add="category" aria-label="Add category" title="Add category">
+          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </header>
+      <div class="pill-grid" id="pillGrid"></div>
+      <button class="more-btn" id="showMore">Show more</button>
+    </section>
+
+  </div>
+
+  <!-- ============ ADD / EDIT DIALOG ============ -->
+  <dialog class="dlg" id="dlg">
+    <form method="dialog" id="dlgForm">
+      <h3 id="dlgTitle"></h3>
+      <div id="dlgFields"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" id="dlgCancel">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+</main>
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% include 'tasks/footer.html' %}
+{%endblock%}
