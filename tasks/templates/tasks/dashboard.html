@@ -9,9 +9,6 @@
   <section class="block" id="newReleases">
     <header class="block-head">
       <h2><span class="bar"></span>New Releases</h2>
-      <button class="add-btn" data-add="site" aria-label="Add new site" title="Add new site">
-        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      </button>
     </header>
     <div class="card-grid" id="newGrid"></div>
   </section>
@@ -55,9 +52,6 @@
     <section class="panel" id="categories">
       <header class="block-head">
         <h2><span class="bar"></span>Top Categories</h2>
-        <button class="add-btn" data-add="category" aria-label="Add category" title="Add category">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
       </header>
       <div class="pill-grid" id="pillGrid"></div>
       <button class="more-btn" id="showMore">Show more</button>
@@ -65,20 +59,8 @@
 
   </div>
 
-  <!-- ============ ADD / EDIT DIALOG ============ -->
-  <dialog class="dlg" id="dlg">
-    <form method="dialog" id="dlgForm">
-      <h3 id="dlgTitle"></h3>
-      <div id="dlgFields"></div>
-      <div class="dlg-actions">
-        <button type="button" class="btn ghost" id="dlgCancel">Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
-      </div>
-    </form>
-  </dialog>
-
 </main>
-
+{{ websites|json_script:"website-data" }}
 <script src="{% static 'js/dashboard.js' %}"></script>
 {% include 'tasks/footer.html' %}
-{%endblock%}
+{% endblock %}
