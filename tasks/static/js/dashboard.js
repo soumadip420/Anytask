@@ -76,16 +76,25 @@ searchInput.addEventListener('keydown', function (event) {
   const logo = (n) => `<span class="logo" style="--h:${hue(n)}">${esc(String(n).trim()[0] || '?').toUpperCase()}</span>`;
   const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '#');   // only allow http(s) links
 
+  /* saved sites (kept in this browser's localStorage for now) */
+  const SAVE_KEY = 'anytask:saved';
+  const saved = new Set((() => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '[]').map(String); } catch (e) { return []; } })());
+  const persistSaved = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify([...saved])); } catch (e) {} };
+
   const ICON = {
     // up-right arrow = "open website"
     visit: '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    arrow: '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    // plus (unsaved) / check (saved), swapped by CSS
+    save:  '<svg viewBox="0 0 24 24"><path class="i-plus" d="M12 5v14M5 12h14"/><path class="i-check" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
 
   /* ---------- renderers ---------- */
   function cardHTML(s, i) {
     return `
     <article class="site-card" data-id="${s.id}" style="animation-delay:${i * 50}ms">
+      <button class="save-tab ${saved.has(String(s.id)) ? 'saved' : ''}" data-act="save" data-id="${s.id}"
+              aria-pressed="${saved.has(String(s.id))}" aria-label="Save ${esc(s.name)}" title="${saved.has(String(s.id)) ? 'Saved' : 'Save'}">${ICON.save}</button>
       <div class="sc-head">
         ${logo(s.name)}
         <span class="sc-name" title="${esc(s.name)}">${esc(s.name)}</span>
@@ -139,6 +148,19 @@ searchInput.addEventListener('keydown', function (event) {
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-act],.tab');
     if (!t) return;
+
+    // save / unsave a site (updates every card showing the same site)
+    if (t.dataset.act === 'save') {
+      const id = String(t.dataset.id), on = !saved.has(id);
+      on ? saved.add(id) : saved.delete(id);
+      persistSaved();
+      document.querySelectorAll(`.save-tab[data-id="${id}"]`).forEach((b) => {
+        b.classList.toggle('saved', on);
+        b.setAttribute('aria-pressed', on);
+        b.title = on ? 'Saved' : 'Save';
+      });
+      return;
+    }
 
     // top-10 tabs
     if (t.classList.contains('tab')) {

@@ -214,3 +214,48 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { animation: none !important; transition: none !important; }
 }
+/* ============ Save ribbon: paste at the END of dashboard.css ============
+   A curved bookmark tab hanging from the top edge of each card, beside the site name.
+   Unsaved: only a small stub peeks out; it slides down from behind the edge on hover.
+   Saved: fully out, filled with the violet-pink gradient and a check mark. */
+
+.site-card { position: relative; }
+.site-card .sc-name { padding-right: 40px; }   /* keep long names clear of the ribbon */
+
+.site-card .save-tab {
+  position: absolute; top: -1px; right: 62px; z-index: 3;
+  width: 30px; height: 46px; padding: 10px 0 0;
+  display: grid; place-items: start center;
+  border: 0; cursor: pointer; color: #c9b8ff;
+  background: linear-gradient(180deg, rgba(139, 92, 246, .55), rgba(139, 92, 246, .25));
+  /* curved swallow-tail bottom */
+  clip-path: path('M0 0H30V46Q15 33 0 46Z');
+  transform: translateY(-30px);                     /* mostly hidden behind the top edge */
+  transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), background .25s, color .25s;
+}
+.site-card:hover .save-tab,
+.site-card .save-tab:focus-visible { transform: translateY(0); }
+.site-card .save-tab:hover { background: linear-gradient(180deg, #8b5cf6, rgba(139, 92, 246, .55)); color: #fff; }
+.site-card .save-tab:focus-visible { outline: 2px solid #c9b8ff; outline-offset: -2px; }
+
+.site-card .save-tab svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.site-card .save-tab:hover svg { transform: scale(1.2); }
+.site-card .save-tab .i-check { display: none; }
+
+/* saved state: always visible */
+.site-card .save-tab.saved {
+  transform: translateY(0); color: #fff;
+  background: linear-gradient(180deg, var(--accent, #8b5cf6), var(--accent-2, #ec4899));
+  animation: ribbonPop .45s cubic-bezier(.2, .9, .3, 1.4);
+}
+.site-card .save-tab.saved .i-plus  { display: none; }
+.site-card .save-tab.saved .i-check { display: block; }
+@keyframes ribbonPop {
+  0%   { transform: translateY(-22px); }
+  60%  { transform: translateY(5px); }
+  100% { transform: translateY(0); }
+}
+
+/* touch screens have no hover, so keep the ribbon fully visible */
+@media (hover: none) { .site-card .save-tab { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .site-card .save-tab, .site-card .save-tab.saved { transition: none; animation: none; } }

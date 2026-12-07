@@ -1,0 +1,127 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account · ANYTASK</title>
+  <link rel="stylesheet" href="{% static 'css/register.css' %}">
+</head>
+<body class="auth-body">
+
+  <a class="auth-brand" href="/">ANYTASK</a>
+
+  <main class="auth-wrap">
+
+    <!-- ===== left: welcome panel (hidden on small screens) ===== -->
+    <section class="auth-aside" aria-hidden="true">
+      <h2>Join the<br><span class="grad">directory</span></h2>
+      <p>One account for everything you love on the web.</p>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+          Discover new releases and trending sites
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+          Keep your favorites in one place
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+          Join the community discussion
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== right: form card ===== -->
+    <section class="auth-card">
+      <h1>Create account</h1>
+      <p class="auth-sub">It only takes a minute.</p>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Username -->
+        <div class="field {% if form.username.errors %}has-error{% endif %}">
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          <div class="input-wrap">
+            <svg class="lead" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+            {{ form.username }}
+          </div>
+          {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+          {% if form.username.help_text %}<small class="help">{{ form.username.help_text }}</small>{% endif %}
+        </div>
+
+        <!-- Email -->
+        <div class="field {% if form.email.errors %}has-error{% endif %}">
+          <label for="{{ form.email.id_for_label }}">Email</label>
+          <div class="input-wrap">
+            <svg class="lead" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6.500L21 7"/></svg>
+            {{ form.email }}
+          </div>
+          {% for error in form.email.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <!-- Password -->
+        <div class="field {% if form.password1.errors %}has-error{% endif %}">
+          <label for="{{ form.password1.id_for_label }}">Password</label>
+          <div class="input-wrap">
+            <svg class="lead" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            {{ form.password1 }}
+            <button type="button" class="eye" aria-label="Show password" data-toggle="password">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          {% for error in form.password1.errors %}<p class="error">{{ error }}</p>{% endfor %}
+          {% if form.password1.help_text %}<div class="help help-list">{{ form.password1.help_text }}</div>{% endif %}
+        </div>
+
+        <!-- Confirm password -->
+        <div class="field {% if form.password2.errors %}has-error{% endif %}">
+          <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+          <div class="input-wrap">
+            <svg class="lead" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M9.500 16l1.800 1.800 3.200-3.300"/></svg>
+            {{ form.password2 }}
+            <button type="button" class="eye" aria-label="Show password" data-toggle="password">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          {% for error in form.password2.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button type="submit" class="submit">Create account</button>
+      </form>
+
+      <p class="auth-switch">
+        Already have an account?
+        
+        <a href="{% url 'LoginPage' %}">Sign in</a>
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // show / hide password buttons + browser autofill hints
+    document.querySelectorAll('.eye').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var input = btn.parentElement.querySelector('input');
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.classList.toggle('on', show);
+        btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+    });
+    var set = function (id, v) { var el = document.getElementById(id); if (el) el.setAttribute('autocomplete', v); };
+    set('id_username', 'username'); set('id_email', 'email');
+    set('id_password1', 'new-password'); set('id_password2', 'new-password');
+  </script>
+</body>
+</html>

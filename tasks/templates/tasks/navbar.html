@@ -33,8 +33,54 @@
     <a class="icon-btn donate-btn" href="#donate" aria-label="Donate" title="Donate">
       <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5.5 6.2 5.5c2 0 3.4 1 4.3 2.4.5.7.9.7 1.4 0 .9-1.4 2.3-2.4 4.3-2.4 3.200 0 5 3.100 3.700 6.300C19.500 16.400 12 21 12 21z"/></svg>
     </a>
-    <a class="link" href="#">Sign in</a>
-    <a class="cta" href="#">Create account</a>
+    {% if user.is_authenticated %}
+
+<div class="profile-container" id="profileContainer">
+
+    <button class="profile-btn" id="profileBtn"
+            type="button" aria-expanded="false"
+            aria-controls="profileDropdown">
+
+        <span class="profile-avatar">
+            {{ user.username|first|upper }}
+        </span>
+
+        <span class="profile-name">
+            {{ user.username }}
+        </span>
+
+        <svg class="profile-arrow" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+
+    </button>
+
+    <div class="profile-dropdown" id="profileDropdown" hidden>
+
+        <a href="#" class="profile-item">
+            My Profile
+        </a>
+
+        <div class="profile-divider"></div>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="profile-item logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% else %}
+
+    <a class="link" href="{% url 'LoginPage' %}">Sign in</a>
+    <a class="cta" href="{% url 'registerpage' %}">
+        Create account
+    </a>
+
+{% endif %}
   </div>
 </header>
 
@@ -62,8 +108,8 @@
       Trending
     </a>
     <a href="#">
-      <svg viewBox="0 0 24 24"><path d="M12 3l2.800 5.700 6.200.9-4.500 4.400 1 6.200L12 17.200 6.500 20.200l1-6.200L3 9.600l6.200-.9z"/></svg>
-      My Favorites
+      <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>
+        saved sites
     </a>
     <a href="#">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>

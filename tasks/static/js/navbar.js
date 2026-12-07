@@ -51,4 +51,42 @@
   document.querySelectorAll('#drawer a').forEach((a) =>
     a.addEventListener('click', () => setMenu(false))
   );
+  // ---------- Profile Dropdown ----------
+
+const profileBtn = document.getElementById('profileBtn');
+const profileDropdown = document.getElementById('profileDropdown');
+const profileContainer = document.getElementById('profileContainer');
+
+if (profileBtn) {
+
+    function closeProfile() {
+        profileDropdown.hidden = true;
+        profileBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    profileBtn.addEventListener('click', function () {
+
+        profileDropdown.hidden = !profileDropdown.hidden;
+
+        profileBtn.setAttribute(
+            'aria-expanded',
+            String(!profileDropdown.hidden)
+        );
+    });
+
+    document.addEventListener('click', function (event) {
+
+        if (!profileContainer.contains(event.target)) {
+            closeProfile();
+        }
+    });
+
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape' && !profileDropdown.hidden) {
+            closeProfile();
+            profileBtn.focus();
+        }
+    });
+}
 })();

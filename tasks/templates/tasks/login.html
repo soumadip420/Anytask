@@ -1,0 +1,113 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · ANYTASK</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body class="auth-body">
+
+  <a class="auth-brand" href="/">ANYTASK</a>
+
+  <main class="auth-wrap">
+
+    <!-- ===== left: welcome panel (hidden on small screens) ===== -->
+    <section class="auth-aside" aria-hidden="true">
+      <h2>Welcome<br><span class="grad">back</span></h2>
+      <p>Sign in to pick up right where you left off.</p>
+      <ul>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+          Your favorite sites, saved
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+          Fresh releases and trending picks
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+          Your community, one click away
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== right: form card ===== -->
+    <section class="auth-card">
+      <h1>Sign in</h1>
+      <p class="auth-sub">Enter your username and password.</p>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="alert" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        {% if messages %}
+          <div class="alert" role="alert">
+            {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+          </div>
+        {% endif %}
+
+        <!-- Username -->
+        <div class="field {% if form.username.errors %}has-error{% endif %}">
+          <label for="id_username">Username</label>
+          <div class="input-wrap">
+            <svg class="lead" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+            <input type="text" name="username" id="id_username" value="{{ form.username.value|default:'' }}"
+                   placeholder="Your username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+          </div>
+          {% for error in form.username.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <!-- Password -->
+        <div class="field {% if form.password.errors %}has-error{% endif %}">
+          <label for="id_password">Password</label>
+          <div class="input-wrap">
+            <svg class="lead" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <input type="password" name="password" id="id_password"
+                   placeholder="Your password" autocomplete="current-password" required>
+            <button type="button" class="eye" aria-label="Show password">
+              <svg viewBox="0 0 24 24"><path d="M2 12s3.500-7 10-7 10 7 10 7-3.500 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          {% for error in form.password.errors %}<p class="error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button type="submit" class="submit">Sign in</button>
+      </form>
+
+      <p class="auth-switch">
+        Don't have an account?
+        <a href="{% url 'registerpage' %}">Create account</a>
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    // show / hide password + autofill hints + focus the first empty field
+    var eye = document.querySelector('.eye');
+    if (eye) {
+      eye.addEventListener('click', function () {
+        var input = eye.parentElement.querySelector('input');
+        var show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        eye.classList.toggle('on', show);
+        eye.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      });
+    }
+    var u = document.getElementById('id_username'), p = document.getElementById('id_password');
+    if (u) u.setAttribute('autocomplete', 'username');
+    if (p) p.setAttribute('autocomplete', 'current-password');
+    var first = (u && !u.value) ? u : (p || u);
+    if (first) first.focus();
+  </script>
+</body>
+</html>
