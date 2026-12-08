@@ -5,7 +5,7 @@
     <button class="icon-btn" id="menuBtn" aria-label="Open menu">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
-    <a class="brand" href="#">ANYTASK</a>
+    <a class="brand" href="/">ANYTASK</a>
   </div>
 
   <div class="search">
@@ -29,7 +29,7 @@
   </button>
 
   <div class="right">
-    <!-- Donate heart -->
+    
     <a class="icon-btn donate-btn" href="#donate" aria-label="Donate" title="Donate">
       <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5.5 6.2 5.5c2 0 3.4 1 4.3 2.4.5.7.9.7 1.4 0 .9-1.4 2.3-2.4 4.3-2.4 3.200 0 5 3.100 3.700 6.300C19.500 16.400 12 21 12 21z"/></svg>
     </a>
@@ -95,7 +95,7 @@
   </div>
 
   <nav class="drawer-nav">
-    <a href="#">
+    <a href="/">
       <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
       Home
     </a>
@@ -107,7 +107,7 @@
       <svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
       Trending
     </a>
-    <a href="#">
+    <a href="{% url 'saved_sites' %}">
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>
         saved sites
     </a>
@@ -131,7 +131,6 @@
 
   <hr>
 
-  <!-- Contacts with Gmail sub-section -->
   <div class="submenu" id="contactsMenu">
     <button class="submenu-toggle" id="contactsToggle" aria-expanded="false" aria-controls="contactsList">
       <svg class="lead" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><circle cx="12" cy="11" r="2.500"/><path d="M7 17c.8-2 2.500-3 5-3s4.200 1 5 3"/></svg>
@@ -148,13 +147,16 @@
     </div>
   </div>
 
-  <!-- Donate -->
   <a href="#donate" class="donate-link" id="donate">
     <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3 5.5 6.2 5.5c2 0 3.4 1 4.3 2.4.5.7.9.7 1.4 0 .9-1.4 2.3-2.4 4.3-2.4 3.200 0 5 3.100 3.700 6.300C19.500 16.400 12 21 12 21z"/></svg>
     Donate
   </a>
 </aside>
 
+{% if request.resolver_match.url_name == 'dashboard' %}
+
 <section class="hero">
   <img src="{% static 'images/hero111.jpg' %}" alt="">
 </section>
+
+{% endif %}

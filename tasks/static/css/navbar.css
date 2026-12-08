@@ -1,4 +1,4 @@
-/* ============ navbar.css  →  static/css/navbar.css ============ */
+
 
 :root {
   --bg: #0a0a0c;
@@ -21,10 +21,8 @@ body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-/* shared icon styling */
 svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ================= NAVBAR ================= */
 .navbar {
   position: fixed;
   inset: 0 0 auto 0;
@@ -70,7 +68,6 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 }
 .brand:hover { filter: drop-shadow(0 0 10px rgba(139,92,246,.7)); }
 
-/* ---- search ---- */
 .search {
   position:relative;
   flex: 1;
@@ -109,7 +106,6 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 }
 .search:focus-within .kbd { opacity: 0; }
 
-/* ---- right side ---- */
 .right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
 .link {
@@ -135,7 +131,6 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 }
 .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(236,72,153,.4); filter: brightness(1.08); }
 
-/* ---- donate heart (navbar) ---- */
 .donate-btn { color: var(--heart); }
 .donate-btn svg { fill: rgba(255,77,109,.18); filter: drop-shadow(0 0 6px rgba(255,77,109,.55)); animation: heartbeat 1.8s ease-in-out infinite; }
 .donate-btn:hover { background: rgba(255,77,109,.14); }
@@ -150,7 +145,6 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 
 .search-toggle { display: none; }
 
-/* ================= DRAWER ================= */
 .scrim {
   position: fixed; inset: 0; z-index: 150;
   background: rgba(0,0,0,.6);
@@ -195,7 +189,6 @@ body.menu-open .drawer { transform: none; }
 .drawer-nav a:hover svg,
 .submenu-toggle:hover .lead { color: var(--accent); }
 
-/* ---- contacts submenu ---- */
 .submenu-toggle .chev { width: 18px; height: 18px; margin-left: auto; transition: transform .3s; }
 .submenu.open .submenu-toggle .chev { transform: rotate(180deg); }
 .submenu.open .submenu-toggle { color: #fff; }
@@ -215,10 +208,9 @@ body.menu-open .drawer { transform: none; }
   color: #b9b9c4; font-size: .95rem;
   transition: background .2s, color .2s, border-color .2s;
 }
-.sub-link svg { width: 19px; height: 19px; color: #ea4335; }   /* Gmail red */
+.sub-link svg { width: 19px; height: 19px; color: #ea4335; }   
 .sub-link:hover { background: rgba(234,67,53,.12); color: #fff; border-left-color: #ea4335; }
 
-/* ---- donate (sidebar) ---- */
 .donate-link {
   margin-top: 8px;
   color: #ffd3dc;
@@ -229,7 +221,6 @@ body.menu-open .drawer { transform: none; }
 .donate-link:hover { background: linear-gradient(135deg, rgba(255,77,109,.28), rgba(236,72,153,.2)); color: #fff; transform: translateX(4px); }
 .donate-link:hover svg { fill: var(--heart); }
 
-/* ================= HERO ================= */
 .hero {
   position: relative;
   height: 100vh;
@@ -242,13 +233,12 @@ body.menu-open .drawer { transform: none; }
   object-fit: cover; object-position: center;
   display: block;
 }
-/* soft fade into page bg at the bottom */
+
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to bottom, rgba(10,10,12,.15) 0%, rgba(10,10,12,.2) 60%, var(--bg) 100%);
 }
 
-/* ================= RESPONSIVE ================= */
 @media (max-width: 860px) {
   .navbar { padding: 0 14px; gap: 10px; }
   .brand { font-size: .95rem; letter-spacing: 1.5px; }
@@ -266,7 +256,6 @@ body.menu-open .drawer { transform: none; }
   .search-toggle { display: grid; margin-left: auto; }
   .kbd { display: none; }
 }
-/* ---------- Search Dropdown ---------- */
 
 .search-results {
     position: absolute;
@@ -316,7 +305,6 @@ body.menu-open .drawer { transform: none; }
     background: var(--accent);
     border-radius: 10px;
 }
-/* ---------- Profile Dropdown ---------- */
 
 .profile-container {
     position: relative;
@@ -432,8 +420,6 @@ body.menu-open .drawer { transform: none; }
         transform: translateY(0);
     }
 }
-
-/* Mobile */
 
 @media (max-width: 860px) {
     .profile-name,

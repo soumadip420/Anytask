@@ -1,0 +1,122 @@
+{% extends 'tasks/main.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/saved.css' %}">
+
+<main class="page favorites-page">
+
+    <section class="block">
+
+        <header class="block-head">
+
+            <h2>
+                <span class="bar"></span>
+                My Favorites
+            </h2>
+
+            <span class="saved-count">
+                {{ favorites|length }} Saved
+            </span>
+
+        </header>
+
+        <div class="card-grid">
+
+            {% for item in favorites %}
+
+            <article class="site-card">
+
+                <form method="POST"
+                      action="{% url 'save_website' item.website.id %}">
+
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="unsave">
+
+                    <button type="submit"
+                            class="save-tab saved"
+                            title="Remove from favorites"
+                            aria-label="Remove {{ item.website.name }} from favorites">
+
+                        <svg viewBox="0 0 24 24">
+                            <path class="i-check"
+                                  d="M5 12.5l4.5 4.5L19 7.5"/>
+                        </svg>
+
+                    </button>
+
+                </form>
+
+                <div class="sc-head">
+
+                    <span class="logo">
+                        {{ item.website.name|first|upper }}
+                    </span>
+
+                    <span class="sc-name">
+                        {{ item.website.name }}
+                    </span>
+
+                    <span class="tools">
+
+                        <a class="tool visit"
+                           href="{{ item.website.url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           title="Visit website"
+                           aria-label="Visit {{ item.website.name }}">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7 17L17 7M8 7h9v9"/>
+                            </svg>
+
+                        </a>
+
+                    </span>
+
+                </div>
+
+                <p class="sc-body">
+                    {{ item.website.description }}
+                </p>
+
+                <div class="saved-date">
+                    Saved on {{ item.saved_at|date:"d M Y" }}
+                </div>
+
+            </article>
+
+            {% empty %}
+
+            <div class="favorites-empty">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3h12v18l-6-4-6 4z"/>
+                </svg>
+
+                <h3>No favorites yet</h3>
+
+                <p>
+                    Save websites you love and find them here.
+                </p>
+
+                <a href="{% url 'dashboard' %}"
+                   class="explore-btn">
+                    Explore Websites
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+{% include 'tasks/footer.html' %}
+
+{% endblock %}

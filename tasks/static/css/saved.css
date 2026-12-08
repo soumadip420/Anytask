@@ -1,0 +1,95 @@
+
+
+.favorites-page {
+    margin-top: 110px;
+    min-height: 65vh;
+}
+
+.favorites-page .logo {
+    --h: 265;
+}
+
+.saved-count {
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(139, 92, 246, .12);
+    border: 1px solid rgba(139, 92, 246, .25);
+    color: #c4b5fd;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.saved-date {
+    margin-top: auto;
+    padding: 12px 18px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    font-size: 12px;
+    color: #9a9aa6;
+}
+
+.favorites-empty {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: rgba(20,20,27,.82);
+    border: 1px dashed rgba(139,92,246,.35);
+    border-radius: 20px;
+}
+
+.favorites-empty svg {
+    width: 65px;
+    height: 65px;
+    color: #8b5cf6;
+    margin-bottom: 20px;
+}
+
+.favorites-empty h3 {
+    font-size: 24px;
+    color: #f2f2f5;
+    margin-bottom: 10px;
+}
+
+.favorites-empty p {
+    color: #9a9aa6;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.explore-btn {
+    padding: 12px 26px;
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #ec4899
+    );
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.explore-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139,92,246,.35);
+}
+
+@media (max-width: 600px) {
+
+    .saved-count {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    .favorites-empty {
+        padding: 50px 15px;
+    }
+
+    .favorites-empty h3 {
+        font-size: 20px;
+    }
+}

@@ -1,5 +1,4 @@
-/* ============ body.css  →  static/css/body.css ============
-   Uses the same theme tokens as navbar.css (--accent, --accent-2, --bg ...) */
+
 
 .page {
   --card: rgba(20, 20, 27, .82);
@@ -9,14 +8,13 @@
   position: relative;
   z-index: 1;
   max-width: 1320px;
-  margin: -60px auto 0;            /* tucks slightly under the hero fade */
+  margin: -60px auto 0;            
   padding: 0 32px 80px;
   color: var(--text, #f2f2f5);
 }
 .page svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.page button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:where(.page) button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 
-/* ---------- section heads ---------- */
 .block { margin-bottom: 56px; }
 .block-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -32,7 +30,6 @@
   box-shadow: 0 0 14px rgba(139, 92, 246, .6);
 }
 
-/* ---------- site cards ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 
 .site-card {
@@ -72,7 +69,7 @@
 }
 .tool svg { width: 18px; height: 18px; stroke-width: 2.4; }
 .tool:hover { background: rgba(255, 255, 255, .1); color: #fff; }
-/* visit-website arrow */
+
 .tool.visit { background: rgba(139, 92, 246, .14); color: #c9b8ff; }
 .tool.visit:hover {
   color: #fff; transform: translate(2px, -2px);
@@ -87,22 +84,6 @@
   min-height: 7.2em;
 }
 
-/* Like/dislike button styles are temporarily disabled.
-.sc-foot { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
-.react {
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 11px 8px; font-size: .88rem; color: var(--muted, #9a9aa6);
-  transition: background .2s, color .2s;
-}
-.react + .react { border-left: 1px solid var(--line); }
-.react svg { width: 18px; height: 18px; transition: transform .2s; }
-.react:hover svg { transform: scale(1.2); }
-.react.like:hover, .react.like.on { color: var(--ok); background: rgba(139, 92, 246, .1); }
-.react.dislike:hover, .react.dislike.on { color: var(--bad); background: rgba(236, 72, 153, .1); }
-.react.on svg { fill: currentColor; fill-opacity: .25; }
-*/
-
-/* ---------- comments ---------- */
 .switch-wrap { display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--muted, #9a9aa6); cursor: pointer; }
 .switch {
   position: relative; width: 46px; height: 26px; border-radius: 20px;
@@ -140,7 +121,6 @@
 .comment-more svg { width: 18px; height: 18px; transition: transform .25s; }
 .comment-more:hover svg { transform: translateX(5px); }
 
-/* ---------- top 10 + categories ---------- */
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .panel {
   background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px;
@@ -168,7 +148,7 @@
   background: linear-gradient(var(--accent, #8b5cf6), var(--accent-2, #ec4899));
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
-.rank-row:nth-child(n+4) .rank-no { background: none; -webkit-text-fill-color: #6c6c7a; }
+.rank-list li:nth-child(n+4) .rank-row .rank-no { background: none; -webkit-text-fill-color: #6c6c7a; }
 .rank-info { min-width: 0; }
 .rank-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rank-det  { font-size: .85rem; color: var(--muted, #9a9aa6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -191,7 +171,6 @@
 }
 .more-btn:hover { background: rgba(139, 92, 246, .16); transform: translateY(-2px); box-shadow: 0 6px 22px rgba(139, 92, 246, .25); }
 
-/* ================= RESPONSIVE ================= */
 @media (max-width: 1200px) {
   .card-grid, .comment-grid { grid-template-columns: repeat(3, 1fr); }
 }
@@ -214,13 +193,9 @@
 @media (prefers-reduced-motion: reduce) {
   .page * { animation: none !important; transition: none !important; }
 }
-/* ============ Save ribbon: paste at the END of dashboard.css ============
-   A curved bookmark tab hanging from the top edge of each card, beside the site name.
-   Unsaved: only a small stub peeks out; it slides down from behind the edge on hover.
-   Saved: fully out, filled with the violet-pink gradient and a check mark. */
 
 .site-card { position: relative; }
-.site-card .sc-name { padding-right: 40px; }   /* keep long names clear of the ribbon */
+.site-card .sc-name { padding-right: 40px; }   
 
 .site-card .save-tab {
   position: absolute; top: -1px; right: 62px; z-index: 3;
@@ -228,9 +203,9 @@
   display: grid; place-items: start center;
   border: 0; cursor: pointer; color: #c9b8ff;
   background: linear-gradient(180deg, rgba(139, 92, 246, .55), rgba(139, 92, 246, .25));
-  /* curved swallow-tail bottom */
+  
   clip-path: path('M0 0H30V46Q15 33 0 46Z');
-  transform: translateY(-30px);                     /* mostly hidden behind the top edge */
+  transform: translateY(-30px);                     
   transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), background .25s, color .25s;
 }
 .site-card:hover .save-tab,
@@ -242,7 +217,6 @@
 .site-card .save-tab:hover svg { transform: scale(1.2); }
 .site-card .save-tab .i-check { display: none; }
 
-/* saved state: always visible */
 .site-card .save-tab.saved {
   transform: translateY(0); color: #fff;
   background: linear-gradient(180deg, var(--accent, #8b5cf6), var(--accent-2, #ec4899));
@@ -256,6 +230,37 @@
   100% { transform: translateY(0); }
 }
 
-/* touch screens have no hover, so keep the ribbon fully visible */
 @media (hover: none) { .site-card .save-tab { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .site-card .save-tab, .site-card .save-tab.saved { transition: none; animation: none; } }
+
+.page [hidden], #searchResults [hidden], .tabs:empty { display: none; }
+.tabs:not(:has(button)) { display: none; }
+.page :is(.site-card, .comment, .panel, .rank-list li, .pill) { min-width: 0; }
+.page :is(.site-card, .comment, .rank-row, .pill) {
+  animation-delay: min(calc(var(--index, 0) * 50ms), 350ms);
+}
+.page .logo { --h: 263; }
+.page .rank-row { text-decoration: none; color: inherit; }
+.rank-name, .rank-det { display: block; }
+.c-user span { font-weight: 400; color: var(--muted, #9a9aa6); }
+.c-user, .c-text, .sc-body { overflow-wrap: anywhere; }
+.c-text { white-space: pre-line; }
+.empty-state {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px 16px;
+  border: 1px dashed rgba(167,139,250,.23);
+  border-radius: 14px;
+  background: linear-gradient(115deg, rgba(139,92,246,.07), rgba(236,72,153,.025));
+  text-align: center;
+  color: var(--muted, #9a9aa6);
+  font-size: .93rem;
+}
+.page :is(a,button):focus-visible { outline: 2px solid #c4b5fd; outline-offset: 2px; }
+@media (max-width: 560px) {
+  .block-head { flex-wrap: wrap; gap: 12px; }
+  .panel { padding: 16px; }
+  .tab { padding: 7px 10px; }
+  .pill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+

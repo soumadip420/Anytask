@@ -1,66 +1,449 @@
 {% extends 'tasks/main.html' %}
-{% block content %}
 {% load static %}
+
+{% block content %}
+
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 
 <main class="page" id="page">
 
-  <!-- ============ NEW RELEASES ============ -->
   <section class="block" id="newReleases">
+
     <header class="block-head">
-      <h2><span class="bar"></span>New Releases</h2>
+      <h2>
+        <span class="bar"></span>
+        New Releases
+      </h2>
     </header>
-    <div class="card-grid" id="newGrid"></div>
+
+    <div class="card-grid" id="newGrid">
+
+      {% for site in websites %}
+
+      <article class="site-card" data-id="{{ site.id }}">
+
+    <form method="POST"
+      class="save-form"
+      action="{% url 'save_website' site.id %}"
+      data-id="{{ site.id }}"
+      data-login-url="{% url 'LoginPage' %}">
+
+      {% csrf_token %}
+
+      <input type="hidden"
+           name="action"
+           value="{% if site.id in saved_ids %}unsave{% else %}save{% endif %}">
+
+      <button type="submit"
+            class="save-tab {% if site.id in saved_ids %}saved{% endif %}"
+            aria-pressed="{% if site.id in saved_ids %}true{% else %}false{% endif %}"
+            aria-label="Save {{ site.name }}"
+            title="{% if site.id in saved_ids %}Unsave{% else %}Save{% endif %}">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="i-plus" d="M12 5v14M5 12h14"/>
+            <path class="i-check" d="M5 12.5l4.5 4.5L19 7.5"/>
+          </svg>
+
+      </button>
+
+    </form>
+
+        <div class="sc-head">
+
+          <span class="logo"
+                data-logo="{{ site.name }}"
+                aria-hidden="true">
+
+            {{ site.name|first|upper }}
+
+          </span>
+
+          <span class="sc-name" title="{{ site.name }}">
+            {{ site.name }}
+          </span>
+
+          <span class="tools">
+
+            {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+
+            <a class="tool visit"
+               href="{{ site.url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Visit {{ site.name }}"
+               title="Visit website">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7M8 7h9v9"/>
+              </svg>
+
+            </a>
+
+            {% endif %}
+
+          </span>
+
+        </div>
+
+        <p class="sc-body">
+          {{ site.description }}
+        </p>
+
+      </article>
+
+      {% empty %}
+
+      <p class="empty-state">
+        No websites published yet.
+      </p>
+
+      {% endfor %}
+
+    </div>
+
   </section>
 
-  <!-- ============ TRENDING ============ -->
   <section class="block" id="trending">
+
     <header class="block-head">
-      <h2><span class="bar"></span>Trending</h2>
+      <h2>
+        <span class="bar"></span>
+        Trending
+      </h2>
     </header>
-    <div class="card-grid" id="trendGrid"></div>
+
+    <div class="card-grid" id="trendGrid">
+
+      {% for site in trending %}
+
+      <article class="site-card" data-id="{{ site.id }}">
+
+        <button type="button"
+                class="save-tab"
+                data-id="{{ site.id }}"
+                aria-pressed="false"
+                aria-label="Save {{ site.name }}"
+                title="Save">
+
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="i-plus" d="M12 5v14M5 12h14"/>
+            <path class="i-check" d="M5 12.5l4.5 4.5L19 7.5"/>
+          </svg>
+
+        </button>
+
+        <div class="sc-head">
+
+          <span class="logo"
+                data-logo="{{ site.name }}"
+                aria-hidden="true">
+
+            {{ site.name|first|upper }}
+
+          </span>
+
+          <span class="sc-name" title="{{ site.name }}">
+            {{ site.name }}
+          </span>
+
+          <span class="tools">
+
+            {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+
+            <a class="tool visit"
+               href="{{ site.url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Visit {{ site.name }}"
+               title="Visit website">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17L17 7M8 7h9v9"/>
+              </svg>
+
+            </a>
+
+            {% endif %}
+
+          </span>
+
+        </div>
+
+        <p class="sc-body">
+          {{ site.description }}
+        </p>
+
+      </article>
+
+      {% empty %}
+
+      <p class="empty-state">
+        No trending sites yet.
+      </p>
+
+      {% endfor %}
+
+    </div>
+
   </section>
 
-  <!-- ============ COMMENTS ============ -->
   <section class="block" id="comments">
+
     <header class="block-head">
-      <h2><span class="bar"></span>Comments</h2>
-      <label class="switch-wrap">
+
+      <h2>
+        <span class="bar"></span>
+        Comments
+      </h2>
+
+      <div class="switch-wrap">
+
         <span>Hide comments</span>
-        <button class="switch" id="hideComments" role="switch" aria-checked="false" aria-label="Hide comments"></button>
-      </label>
+
+        <button type="button"
+                class="switch"
+                id="hideComments"
+                role="switch"
+                aria-checked="false"
+                aria-label="Hide comments">
+        </button>
+
+      </div>
+
     </header>
-    <div class="comment-grid" id="commentGrid"></div>
-    <p class="hidden-note" id="commentNote" hidden>Comments are hidden.</p>
+
+    <div class="comment-grid" id="commentGrid">
+
+      {% for entry in comments %}
+
+      <article class="comment">
+
+        <div class="c-user">
+
+          {{ entry.user.username }}
+
+          <span>
+            · {{ entry.website.name }}
+          </span>
+
+        </div>
+
+        <div class="c-text">
+          {{ entry.comment }}
+        </div>
+
+      </article>
+
+      {% empty %}
+
+      <p class="empty-state">
+        No comments yet.
+      </p>
+
+      {% endfor %}
+
+    </div>
+
+    {% if comments|length > 4 %}
+
+    <button type="button"
+            class="more-btn"
+            id="moreComments"
+            aria-controls="commentGrid"
+            hidden>
+
+      Show more
+
+    </button>
+
+    {% endif %}
+
+    <p class="hidden-note" id="commentNote" hidden>
+      Comments are hidden.
+    </p>
+
   </section>
 
-  <!-- ============ TOP 10  +  TOP CATEGORIES ============ -->
   <div class="split">
 
     <section class="panel" id="top10">
+
       <header class="block-head">
-        <h2><span class="bar"></span>Top 10</h2>
-        <div class="tabs" id="topTabs" role="tablist">
-          <button class="tab active" data-range="today" role="tab" aria-selected="true">Today</button>
-          <button class="tab" data-range="week" role="tab" aria-selected="false">Week</button>
-          <button class="tab" data-range="month" role="tab" aria-selected="false">Month</button>
+
+        <h2>
+          <span class="bar"></span>
+          Top 10
+        </h2>
+
+        <div class="tabs"
+             id="topTabs"
+             role="group"
+             aria-label="Ranking period">
+
+          {% for period in top10 %}
+
+          <button type="button"
+                  class="tab{% if forloop.first %} active{% endif %}"
+                  aria-pressed="{{ forloop.first|yesno:'true,false' }}"
+                  aria-controls="rank-{{ forloop.counter }}">
+
+            {{ period|capfirst }}
+
+          </button>
+
+          {% endfor %}
+
         </div>
+
       </header>
-      <ol class="rank-list" id="rankList"></ol>
+
+      {% for period, sites in top10.items %}
+
+      <ol class="rank-list"
+          id="rank-{{ forloop.counter }}"
+          {% if not forloop.first %}hidden{% endif %}>
+
+        {% for site in sites|slice:':10' %}
+
+        <li>
+
+          {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+
+          <a class="rank-row"
+             href="{{ site.url }}"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="rank-no">
+              {{ forloop.counter|stringformat:"02d" }}
+            </span>
+
+            <span class="logo"
+                  data-logo="{{ site.name }}"
+                  aria-hidden="true">
+
+              {{ site.name|first|upper }}
+
+            </span>
+
+            <span class="rank-info">
+
+              <span class="rank-name">
+                {{ site.name }}
+              </span>
+
+              <span class="rank-det">
+                {{ site.description }}
+              </span>
+
+            </span>
+
+          </a>
+
+          {% endif %}
+
+        </li>
+
+        {% empty %}
+
+        <li class="empty-state">
+          No rankings for this period yet.
+        </li>
+
+        {% endfor %}
+
+      </ol>
+
+      {% empty %}
+
+      <p class="empty-state">
+        No rankings yet.
+      </p>
+
+      {% endfor %}
+
     </section>
 
     <section class="panel" id="categories">
+
       <header class="block-head">
-        <h2><span class="bar"></span>Top Categories</h2>
+
+        <h2>
+          <span class="bar"></span>
+          Top Categories
+        </h2>
+
       </header>
-      <div class="pill-grid" id="pillGrid"></div>
-      <button class="more-btn" id="showMore">Show more</button>
+
+      <div class="pill-grid" id="pillGrid">
+
+        {% for category in categories %}
+
+        <span class="pill">
+
+          <span class="pill-name">
+            {{ category.name|default:category }}
+          </span>
+
+        </span>
+
+        {% empty %}
+
+        <p class="empty-state">
+          No categories yet.
+        </p>
+
+        {% endfor %}
+
+      </div>
+
+      <button type="button"
+              class="more-btn"
+              id="showMore"
+              aria-controls="pillGrid"
+              hidden>
+
+        Show more
+
+      </button>
+
     </section>
 
   </div>
 
 </main>
-{{ websites|json_script:"website-data" }}
+
+<template id="searchOptions">
+
+  {% for site in websites %}
+
+  {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+
+  <a href="{{ site.url }}"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    {{ site.name }}
+
+  </a>
+
+  {% else %}
+
+  <a href="#" aria-disabled="true">
+    {{ site.name }}
+  </a>
+
+  {% endif %}
+
+  {% endfor %}
+
+  <p hidden>No websites found</p>
+
+</template>
+
 <script src="{% static 'js/dashboard.js' %}"></script>
+
 {% include 'tasks/footer.html' %}
+
 {% endblock %}
