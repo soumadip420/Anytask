@@ -1,16 +1,36 @@
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>AnyTask</title>
+
     <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
 </head>
+
 <body>
-    {% include 'tasks/navbar.html'%}
+
+    {% include 'tasks/navbar.html' %}
+
     {% block content %}
-    {% endblock %}    
+    {% endblock %}
+
     <script src="{% static 'js/navbar.js' %}"></script>
+
+    <!-- Website Visit Tracking -->
+
+    <div id="visitConfig"
+         data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}"
+         hidden>
+
+        {% csrf_token %}
+
+    </div>
+
+    <script src="{% static 'js/visit.js' %}"></script>
+
 </body>
 </html>

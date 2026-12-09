@@ -6,10 +6,18 @@ class Profile(models.Model):
     created_at=models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return self.user.username
+    
+class Category(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    def __str__(self):
+        return self.name
+    
 class Website(models.Model):
     name = models.CharField(max_length=100)
     url = models.URLField(unique=True)
     description = models.TextField(blank=True)
+    categories = models.ManyToManyField(Category, related_name='websites',blank=True)
 
     def __str__(self):
         return self.name
@@ -39,3 +47,23 @@ class History(models.Model):
     def __str__(self):
         return self.user.username
 
+class WebsiteVisit(models.Model):
+    website = models.ForeignKey(
+        Website,
+        on_delete=models.CASCADE,
+        related_name='visits'
+    )
+
+    date = models.DateField()
+    visit_count = models.PositiveBigIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['website', 'date'],
+                name='unique_website_visit_date'
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.website.name} - {self.date} - {self.visit_count}"

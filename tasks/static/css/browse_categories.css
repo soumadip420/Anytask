@@ -1,0 +1,232 @@
+/* ============ BROWSE PAGE ============ */
+
+.browse-page {
+    max-width: 1400px;
+    margin: 110px auto 0;
+    padding: 0 32px 80px;
+    min-height: 70vh;
+    color: var(--text, #f2f2f5);
+}
+
+
+/* ============ HEADER ============ */
+
+.browse-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.browse-header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+.browse-bar {
+    width: 5px;
+    height: 30px;
+    border-radius: 10px;
+    background: linear-gradient(
+        180deg,
+        #8b5cf6,
+        #ec4899
+    );
+}
+
+.category-total {
+    padding: 8px 18px;
+    border: 1px solid rgba(139,92,246,.25);
+    border-radius: 30px;
+    color: #c4b5fd;
+    background: rgba(139,92,246,.10);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+
+/* ============ CATEGORY GRID ============ */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* ============ CATEGORY BOX ============ */
+
+.category-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 10px;
+
+    min-height: 100px;
+    padding: 18px 20px;
+
+    background: #17171e;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+
+    text-decoration: none;
+    color: inherit;
+
+    transition: transform .25s,
+                background .25s,
+                border-color .25s,
+                box-shadow .25s;
+}
+
+
+/* ============ HOVER EFFECT ============ */
+
+.category-box:hover {
+    transform: translateY(-4px);
+
+    background: linear-gradient(
+        135deg,
+        rgba(139,92,246,.15),
+        rgba(236,72,153,.05)
+    );
+
+    border-color: rgba(139,92,246,.6);
+
+    box-shadow: 0 8px 25px
+                rgba(139,92,246,.12);
+}
+
+.category-box:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+}
+
+
+/* ============ CATEGORY NAME ============ */
+
+.category-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: #f2f2f5;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    transition: color .25s;
+}
+
+.category-box:hover .category-name {
+    color: #c4b5fd;
+}
+
+
+/* ============ WEBSITE COUNT ============ */
+
+.category-count {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+
+    font-size: 12px;
+    font-weight: 500;
+
+    color: #a78bfa;
+    background: rgba(139,92,246,.10);
+
+    border-radius: 6px;
+    transition: background .25s;
+}
+
+.category-box:hover .category-count {
+    background: rgba(139,92,246,.22);
+    color: #ddd6fe;
+}
+
+
+/* ============ EMPTY STATE ============ */
+
+.browse-empty {
+    grid-column: 1 / -1;
+    padding: 60px 20px;
+    text-align: center;
+    color: #9a9aa6;
+    border: 1px dashed rgba(139,92,246,.3);
+    border-radius: 16px;
+}
+
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 1200px) {
+
+    .category-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+
+    .category-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 800px) {
+
+    .category-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .browse-page {
+        padding: 0 20px 60px;
+    }
+}
+
+@media (max-width: 580px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .browse-page {
+        margin-top: 100px;
+        padding: 0 14px 50px;
+    }
+
+    .browse-header {
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+    }
+
+    .browse-header h1 {
+        font-size: 22px;
+    }
+
+    .category-box {
+        min-height: 85px;
+        padding: 14px;
+        gap: 8px;
+        border-radius: 12px;
+    }
+
+    .category-name {
+        font-size: 14px;
+    }
+
+    .category-count {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-box {
+        transition: none;
+    }
+}

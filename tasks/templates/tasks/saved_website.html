@@ -63,6 +63,9 @@
 
                         <a class="tool visit"
                            href="{{ item.website.url }}"
+                           data-id="{{ item.website.id }}"
+                           data-name="{{ item.website.name }}"
+                           data-visit-url="{% url 'track_visit' item.website.id %}"
                            target="_blank"
                            rel="noopener noreferrer"
                            title="Visit website"

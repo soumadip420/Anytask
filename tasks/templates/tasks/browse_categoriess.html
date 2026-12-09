@@ -1,0 +1,59 @@
+{% extends 'tasks/main.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/browse_categories.css' %}">
+
+<main class="browse-page">
+
+    <!-- Page Heading -->
+
+    <header class="browse-header">
+
+        <h1>
+            <span class="browse-bar"></span>
+            Browse Categories
+        </h1>
+
+        <span class="category-total">
+            {{ categories|length }} Categories
+        </span>
+
+    </header>
+
+    <!-- Category Grid -->
+
+    <div class="category-grid">
+
+        {% for category in categories %}
+
+        <a href="{% url 'category' category.id %}"
+           class="category-box">
+
+            <span class="category-name">
+                {{ category.name }}
+            </span>
+
+            <span class="category-count">
+                {{ category.website_count }}
+                Site{{ category.website_count|pluralize }}
+            </span>
+
+        </a>
+
+        {% empty %}
+
+        <p class="browse-empty">
+            No categories available yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+{% include 'tasks/footer.html' %}
+
+{% endblock %}

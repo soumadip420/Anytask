@@ -7,4 +7,7 @@ urlpatterns = [
     path('logout/', views.LogoutUser, name='logout'),
     path('save/<int:website_id>/', views.save_website, name='save_website'),
     path('saved-sites/', views.saved_sites_page, name='saved_sites'),
+    path('category/<int:category_id>/', views.categories_items, name='category'),
+    path('browse/', views.browse_categories, name='browse'),
+    path('track-visit/<int:website_id>/',views.track_visit,name='track_visit'),
 ]

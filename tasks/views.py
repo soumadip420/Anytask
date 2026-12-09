@@ -5,12 +5,17 @@ from django.http import JsonResponse
 from django.contrib.auth import login, logout, authenticate
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
+from django.db.models import Count
+from django.db.models import F
+from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .models import Website
 from .form import *
 def dashboard(request):
 
     websites = Website.objects.all().order_by('-id')
+
+    categories = Category.objects.all().order_by('name')
 
     saved_ids = set()
 
@@ -23,7 +28,8 @@ def dashboard(request):
 
     context = {
         'websites': websites,
-        'saved_ids': saved_ids
+        'saved_ids': saved_ids,
+        'categories': categories
     }
 
     return render(request, 'tasks/dashboard.html', context)
@@ -100,3 +106,67 @@ def saved_sites_page(request):
     context = {'favorites': favorites}
 
     return render(request, 'tasks/saved_website.html', context)
+
+
+def categories_items(request, category_id):
+    category = get_object_or_404(Category, id=category_id)
+
+    websites = category.websites.all().order_by('-id')
+
+    saved_ids = set()
+
+    if request.user.is_authenticated:
+
+        saved_ids = set(
+            saved_sites.objects.filter(
+                user=request.user
+            ).values_list('website_id', flat=True)
+        )
+
+    context = {
+        'category': category,
+        'websites': websites,
+        'saved_ids': saved_ids
+    }
+
+    return render(request, 'tasks/category.html', context)
+
+def browse_categories(request):
+
+    categories = Category.objects.annotate(
+        website_count=Count('websites')
+    ).order_by('name')
+
+    context = {
+        'categories': categories
+    }
+
+    return render(request, 'tasks/browse_categoriess.html', context)
+@require_POST
+def track_visit(request, website_id):
+
+    website = get_object_or_404(Website, id=website_id)
+
+    today = timezone.localdate()
+
+    with transaction.atomic():
+
+        visit, created = WebsiteVisit.objects.get_or_create(
+            website=website,
+            date=today
+        )
+
+        WebsiteVisit.objects.filter(
+            id=visit.id
+        ).update(
+            visit_count=F('visit_count') + 1
+        )
+
+        if request.user.is_authenticated:
+
+            History.objects.create(
+                user=request.user,
+                website=website
+            )
+
+    return JsonResponse({'success': True})
