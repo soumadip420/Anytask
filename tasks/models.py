@@ -14,10 +14,29 @@ class Category(models.Model):
         return self.name
     
 class Website(models.Model):
+
+    PRICING_CHOICES = [
+        ('free', 'Free'),
+        ('freemium', 'Freemium'),
+        ('paid', 'Paid'),
+        ('unknown', 'Unknown'),
+    ]
+
     name = models.CharField(max_length=100)
     url = models.URLField(unique=True)
     description = models.TextField(blank=True)
-    categories = models.ManyToManyField(Category, related_name='websites',blank=True)
+
+    categories = models.ManyToManyField(
+        Category,
+        related_name='websites',
+        blank=True
+    )
+
+    pricing = models.CharField(
+        max_length=10,
+        choices=PRICING_CHOICES,
+        default='unknown'
+    )
 
     def __str__(self):
         return self.name
@@ -67,3 +86,4 @@ class WebsiteVisit(models.Model):
 
     def __str__(self):
         return f"{self.website.name} - {self.date} - {self.visit_count}"
+

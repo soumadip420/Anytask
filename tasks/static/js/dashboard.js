@@ -2,6 +2,8 @@
 
   const page = document.getElementById('page');
 
+  if (!page) return;
+
   for (const logo of page.querySelectorAll('[data-logo]')) {
 
     let hue = 0;
@@ -11,69 +13,6 @@
     }
 
     logo.style.setProperty('--h', hue);
-  }
-
-  const input = document.getElementById('searchInput');
-  const results = document.getElementById('searchResults');
-  const options = document.getElementById('searchOptions');
-
-  if (input && results && options) {
-
-    results.replaceChildren(options.content.cloneNode(true));
-
-    const links = results.querySelectorAll('a');
-    const cards = page.querySelectorAll('#newGrid .site-card');
-
-    const text = Array.from(cards, card => {
-
-      const name = card.querySelector('.sc-name').textContent;
-      const description = card.querySelector('.sc-body').textContent;
-
-      return (name + ' ' + description).toLowerCase();
-    });
-
-    function updateSearch() {
-
-      const query = input.value.trim().toLowerCase();
-
-      results.hidden = !query;
-
-      if (!query) return;
-
-      let matches = 0;
-
-      links.forEach((link, index) => {
-
-        link.hidden = !text[index].includes(query);
-
-        if (!link.hidden) {
-          matches++;
-        }
-
-      });
-
-      results.querySelector('p').hidden = matches > 0;
-    }
-
-    input.addEventListener('input', updateSearch);
-    input.addEventListener('focus', updateSearch);
-
-    document.addEventListener('click', event => {
-
-      if (!event.target.closest('.search, #searchToggle')) {
-        results.hidden = true;
-      }
-
-    });
-
-    document.addEventListener('keydown', event => {
-
-      if (event.key === 'Escape') {
-        results.hidden = true;
-      }
-
-    });
-
   }
 
   document.addEventListener('submit', async function (event) {
@@ -97,15 +36,11 @@
     try {
 
       const response = await fetch(form.getAttribute('action'), {
-
         method: 'POST',
-
         body: new FormData(form),
-
         headers: {
           'X-Requested-With': 'XMLHttpRequest'
         }
-
       });
 
       if (response.status === 401) {
@@ -166,9 +101,13 @@
 
         button.setAttribute('aria-pressed', String(active));
 
-        document.getElementById(
+        const panel = document.getElementById(
           button.getAttribute('aria-controls')
-        ).hidden = !active;
+        );
+
+        if (panel) {
+          panel.hidden = !active;
+        }
 
       }
 
@@ -208,30 +147,5 @@
   }
 
   setupMore('showMore', '#pillGrid .pill', 9);
-  setupMore('moreComments', '#commentGrid .comment', 4);
-
-  const toggle = document.getElementById('hideComments');
-
-  if (toggle) {
-
-    toggle.addEventListener('click', () => {
-
-      const hide = toggle.getAttribute('aria-checked') !== 'true';
-
-      toggle.setAttribute('aria-checked', String(hide));
-
-      document.getElementById('commentGrid').hidden = hide;
-
-      document.getElementById('commentNote').hidden = !hide;
-
-      const more = document.getElementById('moreComments');
-
-      if (more) {
-        more.hidden = hide;
-      }
-
-    });
-
-  }
 
 })();

@@ -1,0 +1,231 @@
+{% extends 'tasks/main.html' %}
+{% load static %}
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="{% static 'css/saved.css' %}">
+
+<main class="page favorites-page" id="page">
+
+    <section class="block">
+
+        <header class="block-head">
+
+            <h2>
+                <span class="bar"></span>
+                All Websites
+            </h2>
+
+            <span class="saved-count">
+                {{ page_obj.paginator.count }} Website{{ page_obj.paginator.count|pluralize }}
+            </span>
+
+        </header>
+
+        <div class="card-grid" id="newGrid">
+
+            {% for site in websites %}
+
+            <article class="site-card" data-id="{{ site.id }}">
+
+                <form method="POST"
+                      class="save-form"
+                      action="{% url 'save_website' site.id %}"
+                      data-id="{{ site.id }}"
+                      data-login-url="{% url 'LoginPage' %}">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="action"
+                           value="{% if site.id in saved_ids %}unsave{% else %}save{% endif %}">
+
+                    <button type="submit"
+                            class="save-tab {% if site.id in saved_ids %}saved{% endif %}"
+                            aria-pressed="{% if site.id in saved_ids %}true{% else %}false{% endif %}"
+                            aria-label="Save {{ site.name }}"
+                            title="{% if site.id in saved_ids %}Unsave{% else %}Save{% endif %}">
+
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path class="i-plus"
+                                  d="M12 5v14M5 12h14"/>
+
+                            <path class="i-check"
+                                  d="M5 12.5l4.5 4.5L19 7.5"/>
+                        </svg>
+
+                    </button>
+
+                </form>
+
+
+                <div class="sc-head">
+
+                    <span class="logo"
+                          data-logo="{{ site.name }}"
+                          aria-hidden="true">
+
+                        {{ site.name|first|upper }}
+
+                    </span>
+
+                    <span class="sc-name" title="{{ site.name }}">
+                        {{ site.name }}
+                    </span>
+
+                    <span class="tools">
+
+                        {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+
+                        <a class="tool visit"
+                           href="{{ site.url }}"
+                           data-id="{{ site.id }}"
+                           data-name="{{ site.name }}"
+                           data-visit-url="{% url 'track_visit' site.id %}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           title="Visit website"
+                           aria-label="Visit {{ site.name }}">
+
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7 17L17 7M8 7h9v9"/>
+                            </svg>
+
+                        </a>
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+                <p class="sc-body">
+                    {{ site.description }}
+                </p>
+                <div class="pricing-container">
+                    <span class="pricing-badge {{ item.website.pricing }}">
+                        {{ item.website.get_pricing_display }}
+                    </span>
+                </div>
+            </article>
+
+            {% empty %}
+
+            <div class="favorites-empty">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 3h7v7H3z"/>
+                    <path d="M14 3h7v7h-7z"/>
+                    <path d="M3 14h7v7H3z"/>
+                    <path d="M14 14h7v7h-7z"/>
+                </svg>
+
+                <h3>No websites available</h3>
+
+                <p>
+                    New websites will be added soon.
+                </p>
+
+                <a href="{% url 'dashboard' %}"
+                   class="explore-btn">
+
+                    Explore Websites
+
+                </a>
+
+            </div>
+
+                        {% endfor %}
+
+        </div>
+
+        {% if page_obj.has_other_pages %}
+
+    <nav class="pagination" aria-label="Website pages">
+
+        {% if page_obj.has_previous %}
+
+            <a href="?page=1">First</a>
+
+            <a href="?page={{ page_obj.previous_page_number }}">
+                Previous
+            </a>
+
+        {% endif %}
+
+        {% for num in page_obj.paginator.page_range %}
+
+            {% if num == page_obj.number %}
+
+                <span class="active-page" aria-current="page">
+                    {{ num }}
+                </span>
+
+            {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+
+                <a href="?page={{ num }}">
+                    {{ num }}
+                </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+        {% if page_obj.has_next %}
+
+            <a href="?page={{ page_obj.next_page_number }}">
+                Next
+            </a>
+
+            <a href="?page={{ page_obj.paginator.num_pages }}">
+                Last
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    {% endif %}
+
+    </section>
+
+
+</main>
+
+
+<template id="searchOptions">
+
+    {% for site in websites %}
+
+        {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+
+        <a href="{{ site.url }}"
+           data-id="{{ site.id }}"
+           data-name="{{ site.name }}"
+           data-visit-url="{% url 'track_visit' site.id %}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            {{ site.name }}
+
+        </a>
+
+        {% else %}
+
+        <a aria-disabled="true">{{ site.name }}</a>
+
+        {% endif %}
+
+    {% endfor %}
+
+    <p hidden>No websites found</p>
+
+</template>
+
+
+<script src="{% static 'js/dashboard.js' %}"></script>
+
+{% include 'tasks/footer.html' %}
+
+{% endblock %}

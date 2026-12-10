@@ -76,4 +76,107 @@ if (profileBtn) {
         }
     });
 }
+const searchResults = document.getElementById('searchResults');
+
+let searchTimer;
+let controller;
+
+function closeSearchResults() {
+    clearTimeout(searchTimer);
+    controller?.abort();
+    searchResults.hidden = true;
+}
+
+searchInput.addEventListener('input', function () {
+
+    const query = searchInput.value.trim();
+
+    closeSearchResults();
+
+    if (!query) {
+        searchResults.replaceChildren();
+        return;
+    }
+
+    searchTimer = setTimeout(async function () {
+
+        controller = new AbortController();
+
+        try {
+
+            const url = new URL(
+                searchInput.dataset.searchUrl,
+                window.location.origin
+            );
+
+            url.searchParams.set('q', query);
+
+            const response = await fetch(url, {
+                signal: controller.signal
+            });
+
+            if (!response.ok) {
+                throw new Error('Search failed');
+            }
+
+            const data = await response.json();
+
+            searchResults.replaceChildren();
+
+            for (const site of data.results) {
+
+                const websiteUrl = new URL(site.url);
+
+                if (!['http:', 'https:'].includes(websiteUrl.protocol)) {
+                    continue;
+                }
+
+                const link = document.createElement('a');
+
+                link.href = websiteUrl.href;
+                link.textContent = site.name;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+
+                link.dataset.id = site.id;
+                link.dataset.name = site.name;
+                link.dataset.visitUrl = site.visit_url;
+
+                searchResults.appendChild(link);
+            }
+
+            if (!searchResults.children.length) {
+                const message = document.createElement('p');
+                message.textContent = 'No websites found';
+                searchResults.appendChild(message);
+            }
+
+            searchResults.hidden = false;
+
+        } catch (error) {
+
+            if (error.name === 'AbortError') return;
+
+            console.error(error);
+        }
+
+    }, 300);
+
+});
+
+document.addEventListener('click', function (event) {
+
+    if (!event.target.closest('.search, #searchToggle')) {
+        closeSearchResults();
+    }
+
+});
+
+searchInput.addEventListener('keydown', function (event) {
+
+    if (event.key === 'Escape') {
+        closeSearchResults();
+    }
+
+});
 })();

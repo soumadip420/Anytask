@@ -9,10 +9,11 @@ admin.site.register(History)
 
 @admin.register(Website)
 class WebsiteAdmin(admin.ModelAdmin):
-    list_display = ('name', 'url')
+    list_display = ('name', 'url', 'pricing')
     search_fields = ('name', 'description')
-    list_filter = ('categories',)
+    list_filter = ('categories', 'pricing')
     filter_horizontal = ('categories',)
+    list_editable = ('pricing',)
     
 @admin.register(WebsiteVisit)
 class WebsiteVisitAdmin(admin.ModelAdmin):

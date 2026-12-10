@@ -1,6 +1,5 @@
 {% extends 'tasks/main.html' %}
 {% load static %}
-
 {% block content %}
 
 <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
@@ -22,7 +21,6 @@
             </span>
 
         </header>
-
 
         <div class="card-grid" id="newGrid">
 
@@ -105,6 +103,11 @@
                 <p class="sc-body">
                     {{ site.description }}
                 </p>
+                <div class="pricing-container">
+                    <span class="pricing-badge {{ item.website.pricing }}">
+                        {{ item.website.get_pricing_display }}
+                    </span>
+                </div>
 
             </article>
 

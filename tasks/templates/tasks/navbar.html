@@ -14,10 +14,12 @@
         <path d="M20 20l-3.5-3.5"/>
     </svg>
 
-    <input id="searchInput" type="search"
-           placeholder="Search..."
-           autocomplete="off"
-           aria-label="Search websites">
+    <input id="searchInput"
+       type="search"
+       placeholder="Search..."
+       autocomplete="off"
+       aria-label="Search websites"
+       data-search-url="{% url 'search_websites' %}">
 
     <span class="kbd">/</span>
 
@@ -111,7 +113,7 @@
       <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg>
         saved sites
     </a>
-    <a href="#">
+    <a href="{% url 'all_sites' %}">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>
       All Sites
     </a>
@@ -119,7 +121,7 @@
       <svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>
       All Apps
     </a>
-    <a href="#">
+    <a href="{% url 'history' %}">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg>
       History
     </a>

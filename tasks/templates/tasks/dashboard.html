@@ -92,6 +92,11 @@
         <p class="sc-body">
           {{ site.description }}
         </p>
+        <div class="pricing-container">
+          <span class="pricing-badge {{ site.pricing }}">
+            {{ site.get_pricing_display }}
+          </span>
+        </div>
 
       </article>
 
@@ -207,7 +212,7 @@
 
   </section>
 
-  <section class="block" id="comments">
+  <!-- <section class="block" id="comments">
 
     <header class="block-head">
 
@@ -282,7 +287,7 @@
       Comments are hidden.
     </p>
 
-  </section>
+  </section> -->
 
   <div class="split">
 
@@ -437,36 +442,6 @@
 
 </main>
 
-<template id="searchOptions">
-
-  {% for site in websites %}
-
-  {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
-
-  <a href="{{ site.url }}"
-     data-id="{{ site.id }}"
-     data-name="{{ site.name }}"
-     data-visit-url="{% url 'track_visit' site.id %}"
-     target="_blank"
-     rel="noopener noreferrer">
-
-    {{ site.name }}
-
-  </a>
-
-  {% else %}
-
-  <a aria-disabled="true">
-    {{ site.name }}
-  </a>
-
-  {% endif %}
-
-  {% endfor %}
-
-  <p hidden>No websites found</p>
-
-</template>
 
 <script src="{% static 'js/dashboard.js' %}"></script>
 

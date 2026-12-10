@@ -1,0 +1,175 @@
+{% extends 'tasks/main.html' %}
+{% load static %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/history.css' %}">
+
+<main class="history-page" id="historyPage">
+  <header class="history-header">
+    <h1>Browsing History</h1>
+    <form id="clearHistory" method="post" action="{% url 'clear_history' %}" {% if not history %}hidden{% endif %}>
+      {% csrf_token %}
+      <button type="submit" class="history-clear">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+        </svg>
+        Clear history
+      </button>
+    </form>
+  </header>
+
+  <div id="historyList">
+    {% if user.is_authenticated %}
+      {% for entry in history %}
+        {% ifchanged entry.visited_at|date:"Y-m-d" %}
+          <h2 class="history-day" data-day="{{ entry.visited_at|date:'Y-m-d' }}">{{ entry.visited_at|date:"l, j F Y" }}</h2>
+        {% endifchanged %}
+        {% with site=entry.website %}
+          <a class="history-row" {% if site.url|slice:':8'|lower == 'https://' or site.url|slice:':7'|lower == 'http://' %}
+             href="{{ site.url }}" target="_blank" rel="noopener noreferrer"
+             data-visit-url="{% url 'track_visit' site.pk %}" data-id="{{ site.pk }}" data-name="{{ site.name }}"{% endif %}>
+            <span class="history-initial" aria-hidden="true">{{ site.name|first|upper }}</span>
+            <span class="history-info">
+              <strong>{{ site.name }}</strong>
+              <span>{{ site.url }}</span>
+            </span>
+            <time datetime="{{ entry.visited_at|date:'c' }}">{{ entry.visited_at|date:"g:i A" }}</time>
+          </a>
+        {% endwith %}
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <section id="historyEmpty" class="history-empty" {% if history %}hidden{% endif %}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 11a9 9 0 1 1 2.6 7.4M3 5v6h6M12 7v5l3 2"/>
+    </svg>
+    <h2>No visits yet</h2>
+    <p id="historyMessage">Websites you open through AnyTask will appear here.</p>
+    <a href="{% url 'dashboard' %}">Explore websites</a>
+  </section>
+
+  {% if not user.is_authenticated %}
+    <template id="guestRow">
+      <a class="history-row" target="_blank" rel="noopener noreferrer">
+        <span class="history-initial" aria-hidden="true"></span>
+        <span class="history-info"><strong></strong><span></span></span>
+        <time></time>
+      </a>
+    </template>
+  {% endif %}
+</main>
+
+<script>
+(() => {
+  const list = document.getElementById('historyList');
+  const clear = document.getElementById('clearHistory');
+  const empty = document.getElementById('historyEmpty');
+  const guestRow = document.getElementById('guestRow');
+
+  function dayKey(date) {
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return date.getFullYear() + '-' + month + '-' + day;
+  }
+
+  function labelDays() {
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    for (const heading of list.querySelectorAll('[data-day]')) {
+      if (heading.dataset.day === dayKey(today)) heading.textContent = 'Today';
+      if (heading.dataset.day === dayKey(yesterday)) heading.textContent = 'Yesterday';
+    }
+  }
+
+  function showError() {
+    document.getElementById('historyMessage').textContent = 'Your browser could not access history for this tab.';
+    empty.querySelector('h2').textContent = 'History unavailable';
+    empty.hidden = false;
+  }
+
+  function renderGuestHistory() {
+    let visits;
+    try {
+      visits = JSON.parse(sessionStorage.getItem('guestHistory') || '[]');
+      if (!Array.isArray(visits)) throw new Error();
+    } catch {
+      showError();
+      return;
+    }
+
+    const route = "{% url 'track_visit' 0 %}";
+    const fragment = document.createDocumentFragment();
+    const dateFormat = new Intl.DateTimeFormat('en-GB', {dateStyle: 'full'});
+    const timeFormat = new Intl.DateTimeFormat('en-US', {hour: 'numeric', minute: '2-digit'});
+    let previousDay = '';
+    for (const visit of visits) {
+      if (!visit || !/^\d+$/.test(visit.id)) continue;
+      const date = new Date(visit.visited_at);
+      if (Number.isNaN(date.getTime())) continue;
+      let url;
+      try {
+        url = new URL(visit.url);
+      } catch {
+        continue;
+      }
+      if (!['http:', 'https:'].includes(url.protocol)) continue;
+
+      const day = dayKey(date);
+      if (day !== previousDay) {
+        const heading = document.createElement('h2');
+        heading.className = 'history-day';
+        heading.dataset.day = day;
+        heading.textContent = dateFormat.format(date);
+        fragment.append(heading);
+        previousDay = day;
+      }
+
+      const row = guestRow.content.firstElementChild.cloneNode(true);
+      const name = String(visit.name || url.hostname);
+      row.href = url.href;
+      row.dataset.id = visit.id;
+      row.dataset.name = name;
+      row.dataset.visitUrl = route.replace(/\/0(?=\/?$)/, '/' + visit.id);
+      row.querySelector('.history-initial').textContent = name.charAt(0).toUpperCase();
+      row.querySelector('strong').textContent = name;
+      row.querySelector('.history-info span').textContent = url.href;
+      const time = row.querySelector('time');
+      time.dateTime = date.toISOString();
+      time.textContent = timeFormat.format(date);
+      fragment.append(row);
+    }
+    list.replaceChildren(fragment);
+    empty.hidden = list.childElementCount > 0;
+    clear.hidden = visits.length === 0;
+    labelDays();
+  }
+
+  clear.addEventListener('submit', event => {
+    if (!window.confirm('Clear your AnyTask browsing history?')) {
+      event.preventDefault();
+      return;
+    }
+    if (guestRow) {
+      event.preventDefault();
+      try {
+        sessionStorage.removeItem('guestHistory');
+        renderGuestHistory();
+      } catch {
+        showError();
+      }
+    }
+  });
+
+  if (guestRow) {
+    renderGuestHistory();
+    window.addEventListener('focus', renderGuestHistory);
+  } else {
+    labelDays();
+  }
+})();
+</script>
+{% include 'tasks/footer.html' %}
+{% endblock %}
+

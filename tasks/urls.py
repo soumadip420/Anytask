@@ -10,4 +10,8 @@ urlpatterns = [
     path('category/<int:category_id>/', views.categories_items, name='category'),
     path('browse/', views.browse_categories, name='browse'),
     path('track-visit/<int:website_id>/',views.track_visit,name='track_visit'),
+    path('history/', views.history_page, name='history'),
+    path('clear-history/', views.clear_history, name='clear_history'),
+    path('all-sites/', views.all_sites, name='all_sites'),
+    path('search/', views.search_websites, name='search_websites'),
 ]
